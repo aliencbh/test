@@ -33,11 +33,11 @@ To install a brand new Laravel project by running:
 
 Development env:
 
-`docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file src/.env up -d --build`
+`docker compose down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file src/.env up -d --build`
 
 Production env:
 
-`docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml --env-file src/.env up -d --build`
+`docker compose down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml --env-file src/.env up -d --build`
 
 The following are built for our web server, with their exposed ports detailed:
 

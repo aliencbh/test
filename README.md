@@ -54,15 +54,15 @@ docker compose down --remove-orphans;docker compose --env-file src/.env down -v;
 ```
 
 ```
-docker compose --env-file src/.env run --rm --user $(1000 -u):$(1000 -g) composer install
+docker compose --env-file src/.env run --rm composer install
 ```
 
 ```
-docker compose --env-file src/.env run --rm --user $(1000 -u):$(1000 -g) npm run dev
+docker compose --env-file src/.env run --rm npm run dev
 ```
 
 ```
-docker compose --env-file src/.env run --rm --user $(1000 -u):$(1000 -g) artisan migrate
+docker compose --env-file src/.env run --rm artisan migrate
 ```
   
 The following are built for our web server, with their exposed ports detailed:

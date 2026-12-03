@@ -58,20 +58,37 @@ docker compose --env-file src/.env run --remove-orphans --rm composer install
 ```
 
 ```
+docker compose --env-file src/.env run --remove-orphans --rm artisan migrate
+```
+
+add dev command in `package.json`:
+
+```json
+"scripts": {
+  "dev": "vite --host 0.0.0.0",
+  "build": "vite build"
+},
+```
+
+install your dependencies 
+
+```
 docker compose --env-file src/.env run --remove-orphans --rm npm install
 ```
+
+Start the dev server:
+
+```
+docker compose --env-file src/.env run --remove-orphans --rm npm run dev
+```
+
+Production env:
 
 ```
 docker compose --env-file src/.env run --remove-orphans --rm npm run build
 ```
 
-```
-docker compose --env-file src/.env run --remove-orphans --rm artisan migrate
-```
-
-```
-docker compose --env-file src/.env run --remove-orphans --rm npm run dev
-```
+https://localhost/
   
 The following are built for our web server, with their exposed ports detailed:
 
@@ -97,26 +114,6 @@ option to whatever you want. For this purpose run:
 ```
 docker inspect [imageID]
 ```
-
-## Compiling Assets
-
-This configuration should be able to compile assets with both [laravel mix](https://laravel-mix.com/) and [vite](https://vitejs.dev/). In order to get started, you first need to add ` --host 0.0.0.0` after the end of your relevant dev command in `package.json`. So for example, with a Laravel project using Vite, you should see:
-
-```json
-"scripts": {
-  "dev": "vite --host 0.0.0.0",
-  "build": "vite build"
-},
-```
-
-Then, run the following commands to install your dependencies and start the dev server:
-
--   `docker compose run --rm npm install`
--   `docker compose run --rm --service-ports npm run dev`
-
-Want to build for production? Simply run `docker compose run --rm npm run build`.
-
-https://localhost/
 
 ## Makefile
 

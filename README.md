@@ -53,6 +53,20 @@ The following are built for our web server, with their exposed ports detailed:
 -   **adminer** - `:8080`
 -   **pgadmin** - `:8090`
 
+## Docker exec container
+
+Access container as interactive shell and see output:
+
+```
+docker exec -it <container id> sh
+```
+
+Tip: You may use /bin/bash or just bash so after installing bash, you should inspect your image to understand CMD part and change current
+option to whatever you want. For this purpose run:
+
+```
+docker inspect [imageID]
+```
 
 ## Usage in Production
 
@@ -107,19 +121,4 @@ make tinker
 make art db:seed
 
 # and more.. 
-```
-
-## Docker exec container
-
-Access container as interactive shell and see output:
-
-```
-docker exec -it <container id> sh
-```
-
-Tip: You may use /bin/bash or just bash so after installing bash, you should inspect your image to understand CMD part and change current
-option to whatever you want. For this purpose run:
-
-```
-docker inspect [imageID]
 ```

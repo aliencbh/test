@@ -31,11 +31,11 @@ openssl version
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout ./ssl/private/localhost.key -out ./ssl/certs/localhost.crt -config ./ssl/localhost.conf
 ```
 
-To get started:
+Have old project:
 
 Clone your project or copy all of the files directly into this src directory.
 
-To install a brand new Laravel project by running:
+Install new Laravel project:
 
 ```
 docker compose run --rm  --user $(1000 -u):$(1000 -g) composer create-project template

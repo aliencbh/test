@@ -27,7 +27,7 @@ To get started:
 Clone your project or copy all of the files directly into this src directory.
 
 To install a brand new Laravel project by running:
-docker compose run --rm  --user $(1000 -u):$(1000 -g) composer create-project template
+`docker compose run --rm  --user $(1000 -u):$(1000 -g) composer create-project template`
 
 Development env:
 `docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file .env.example up -d --build`

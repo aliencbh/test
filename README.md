@@ -100,21 +100,6 @@ The following are built for our web server, with their exposed ports detailed:
 -   **adminer** - `:8080`
 -   **pgadmin** - `:8090`
 
-## Docker exec container
-
-Access container as interactive shell and see output:
-
-```
-docker exec -it <container id> sh
-```
-
-Tip: You may use /bin/bash or just bash so after installing bash, you should inspect your image to understand CMD part and change current
-option to whatever you want. For this purpose run:
-
-```
-docker inspect [imageID]
-```
-
 ## Makefile
 
 There is a `makefile` which can help you to run every docker or artisan command easily. If you're not familiar with [GNU Makefile](https://www.gnu.org/software/make/manual/make.html) it's ok and you can still use this repository (even you can delete `makefile`), but with `makefile` you can manage different commands easier and better! Before using a `makefile` just install it from [GNU Makefile](https://www.gnu.org/software/make/manual/make.html) and run `make` command in repository root directory and you will see a help result to use it. some of `make` command example to simplify workflow:

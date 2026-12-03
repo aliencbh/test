@@ -39,6 +39,10 @@ Production env:
 
 `docker compose down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml --env-file src/.env up -d --build`
 
+`docker compose --env-file src/.env run --rm --user $(1000 -u):$(1000 -g) composer install`
+`docker compose --env-file src/.env run --rm --user $(1000 -u):$(1000 -g) npm run dev`
+`docker compose --env-file src/.env run --rm --user $(1000 -u):$(1000 -g) artisan migrate`
+  
 The following are built for our web server, with their exposed ports detailed:
 
 -   **portainer** - `:9090`
@@ -48,12 +52,6 @@ The following are built for our web server, with their exposed ports detailed:
 -   **redis** - `:6379`
 -   **adminer** - `:8080`
 -   **pgadmin** - `:8090`
-
-Three additional containers are included that handle Composer, NPM, and Artisan commands _without_ having to have these platforms installed on your local computer. Use the following command examples from your project root, modifying them to fit your particular use case.
-
--   `docker compose run --rm --user $(1000 -u):$(1000 -g) composer install`
--   `docker compose run --rm --user $(1000 -u):$(1000 -g) npm run dev`
--   `docker compose run --rm --user $(1000 -u):$(1000 -g) artisan migrate`
 
 ## Makefile
 

@@ -23,11 +23,17 @@ create a self-signed certificate for the nginx-server (only for development, for
 
 `openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout ./ssl/private/localhost.key -out ./ssl/certs/localhost.crt -config ./ssl/localhost.conf`
 
-and spin up the containers for the web server by running `docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file .env.example up -d --build`.
+To get started:
+Clone your project or copy all of the files directly into this src directory.
 
-After that completes, follow the steps from the `src` directory `readme` file to get your Laravel project added in (or create a new blank Laravel app).
+To install a brand new Laravel project by running:
+docker compose run --rm  --user $(1000 -u):$(1000 -g) composer create-project template
 
-**Note**: Your Postgres database host name should be `postgres`, **note** `localhost`. The username and database should both be `homestead` with a password of `secret`.
+Development env:
+`docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file .env.example up -d --build`
+
+Production env:
+`docker compose -f docker-compose.yml --env-file .env.example up -d --build`
 
 The following are built for our web server, with their exposed ports detailed:
 

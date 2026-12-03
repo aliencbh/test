@@ -58,11 +58,19 @@ docker compose --env-file src/.env run --rm composer install
 ```
 
 ```
-docker compose --env-file src/.env run --rm npm run dev
+docker compose --env-file src/.env run --rm npm install
+```
+
+```
+docker compose --env-file src/.env run --rm npm run build
 ```
 
 ```
 docker compose --env-file src/.env run --rm artisan migrate
+```
+
+```
+docker compose --env-file src/.env run --rm npm run dev
 ```
   
 The following are built for our web server, with their exposed ports detailed:

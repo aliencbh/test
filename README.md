@@ -53,6 +53,33 @@ The following are built for our web server, with their exposed ports detailed:
 -   **adminer** - `:8080`
 -   **pgadmin** - `:8090`
 
+
+## Usage in Production
+
+Tip: Don't forget to install and configure opcache
+
+While I originally created this template for local development, it's robust enough to be used in basic Laravel application deployments. The biggest recommendation would be to ensure that HTTPS is enabled by making additions to the `nginx/default.conf` file and utilizing something like [Let's Encrypt](https://hub.docker.com/r/linuxserver/letsencrypt) to produce an SSL certificate.
+
+## Compiling Assets
+
+This configuration should be able to compile assets with both [laravel mix](https://laravel-mix.com/) and [vite](https://vitejs.dev/). In order to get started, you first need to add ` --host 0.0.0.0` after the end of your relevant dev command in `package.json`. So for example, with a Laravel project using Vite, you should see:
+
+```json
+"scripts": {
+  "dev": "vite --host 0.0.0.0",
+  "build": "vite build"
+},
+```
+
+Then, run the following commands to install your dependencies and start the dev server:
+
+-   `docker compose run --rm npm install`
+-   `docker compose run --rm --service-ports npm run dev`
+
+Want to build for production? Simply run `docker compose run --rm npm run build`.
+
+https://localhost/
+
 ## Makefile
 
 There is a `makefile` which can help you to run every docker or artisan command easily. If you're not familiar with [GNU Makefile](https://www.gnu.org/software/make/manual/make.html) it's ok and you can still use this repository (even you can delete `makefile`), but with `makefile` you can manage different commands easier and better! Before using a `makefile` just install it from [GNU Makefile](https://www.gnu.org/software/make/manual/make.html) and run `make` command in repository root directory and you will see a help result to use it. some of `make` command example to simplify workflow:
@@ -96,27 +123,3 @@ option to whatever you want. For this purpose run:
 ```
 docker inspect [imageID]
 ```
-
-## Usage in Production
-
-Tip: Don't forget to install and configure opcache
-
-While I originally created this template for local development, it's robust enough to be used in basic Laravel application deployments. The biggest recommendation would be to ensure that HTTPS is enabled by making additions to the `nginx/default.conf` file and utilizing something like [Let's Encrypt](https://hub.docker.com/r/linuxserver/letsencrypt) to produce an SSL certificate.
-
-## Compiling Assets
-
-This configuration should be able to compile assets with both [laravel mix](https://laravel-mix.com/) and [vite](https://vitejs.dev/). In order to get started, you first need to add ` --host 0.0.0.0` after the end of your relevant dev command in `package.json`. So for example, with a Laravel project using Vite, you should see:
-
-```json
-"scripts": {
-  "dev": "vite --host 0.0.0.0",
-  "build": "vite build"
-},
-```
-
-Then, run the following commands to install your dependencies and start the dev server:
-
--   `docker compose run --rm npm install`
--   `docker compose run --rm --service-ports npm run dev`
-
-Want to build for production? Simply run `docker compose run --rm npm run build`.

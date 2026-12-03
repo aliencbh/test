@@ -44,13 +44,13 @@ docker compose run --rm  --user $(1000 -u):$(1000 -g) composer create-project te
 Development env:
 
 ```
-docker compose down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file src/.env up -d --build
+docker compose --env-file src/.env down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file src/.env up -d --build
 ```
 
 Production env:
 
 ```
-docker compose down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml --env-file src/.env up -d --build
+docker compose --env-file src/.env down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml --env-file src/.env up -d --build
 ```
 
 ```

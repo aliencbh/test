@@ -1,9 +1,5 @@
 # Laravel Postgres Docker
 
-# Dockerize Laravel App
-
-A simplified Docker Compose workflow that sets up a Laravel network of containers for local Laravel development with Adminer & PGAdmin.
-
 ## Usage
 
 To get started, make sure you have [Docker installed](https://docs.docker.com/docker-for-mac/install/) on your system, and then clone this repo.
@@ -11,17 +7,29 @@ To get started, make sure you have [Docker installed](https://docs.docker.com/do
 Next, navigate in your terminal to the directory you cloned this. 
 create a self-signed certificate for the nginx-server (only for development, for production use a real certificate)
 
-`mkdir ./ssl/certs`
+```
+mkdir ./ssl/certs
+```
 
-`mkdir ./ssl/private`
+```
+mkdir ./ssl/private
+```
 
-`Get-ChildItem -Path "C:\Program Files", "C:\Program Files (x86)" -Filter "openssl.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName`
+```
+Get-ChildItem -Path "C:\Program Files", "C:\Program Files (x86)" -Filter "openssl.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName
+```
 
-`$env:PATH += ";C:\Program Files\Git\usr\bin"`
+```
+$env:PATH += ";C:\Program Files\Git\usr\bin"
+```
 
-`openssl version`
+```
+openssl version
+```
 
-`openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout ./ssl/private/localhost.key -out ./ssl/certs/localhost.crt -config ./ssl/localhost.conf`
+```
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout ./ssl/private/localhost.key -out ./ssl/certs/localhost.crt -config ./ssl/localhost.conf
+```
 
 To get started:
 
@@ -29,19 +37,33 @@ Clone your project or copy all of the files directly into this src directory.
 
 To install a brand new Laravel project by running:
 
-`docker compose run --rm  --user $(1000 -u):$(1000 -g) composer create-project template`
+```
+docker compose run --rm  --user $(1000 -u):$(1000 -g) composer create-project template
+```
 
 Development env:
 
-`docker compose down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file src/.env up -d --build`
+```
+docker compose down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml -f docker-compose-dev.yml --env-file src/.env up -d --build
+```
 
 Production env:
 
-`docker compose down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml --env-file src/.env up -d --build`
+```
+docker compose down --remove-orphans;docker compose --env-file src/.env down -v;docker compose -f docker-compose.yml --env-file src/.env up -d --build
+```
 
-`docker compose --env-file src/.env run --rm --user $(1000 -u):$(1000 -g) composer install`
-`docker compose --env-file src/.env run --rm --user $(1000 -u):$(1000 -g) npm run dev`
-`docker compose --env-file src/.env run --rm --user $(1000 -u):$(1000 -g) artisan migrate`
+```
+docker compose --env-file src/.env run --rm --user $(1000 -u):$(1000 -g) composer install
+```
+
+```
+docker compose --env-file src/.env run --rm --user $(1000 -u):$(1000 -g) npm run dev
+```
+
+```
+docker compose --env-file src/.env run --rm --user $(1000 -u):$(1000 -g) artisan migrate
+```
   
 The following are built for our web server, with their exposed ports detailed:
 

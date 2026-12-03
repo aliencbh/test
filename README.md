@@ -58,21 +58,6 @@ docker compose --env-file src/.env run --remove-orphans --rm composer install
 ```
 
 ```
-docker compose --env-file src/.env run --remove-orphans --rm artisan migrate
-```
-
-add dev command in `package.json`:
-
-```json
-"scripts": {
-  "dev": "vite --host 0.0.0.0",
-  "build": "vite build"
-},
-```
-
-install your dependencies 
-
-```
 docker compose --env-file src/.env run --remove-orphans --rm npm install
 ```
 
@@ -86,6 +71,10 @@ Production env:
 
 ```
 docker compose --env-file src/.env run --remove-orphans --rm npm run build
+```
+
+```
+docker compose --env-file src/.env run --remove-orphans --rm artisan migrate
 ```
 
 https://localhost/
